@@ -1,6 +1,6 @@
 package algodat.demo;
 
-public class AllDemos {
+public class Main {
     public static void main(String[] args) {
         LinkedListDemo.run();
         System.out.println();
