@@ -1,6 +1,5 @@
 package algodat.demo;
 
-/** Runs every module demo in sequence and prints a combined check summary (exit status 1 on any failure). */
 public class AllDemos {
     public static void main(String[] args) {
         LinkedListDemo.run();
