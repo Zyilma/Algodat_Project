@@ -23,7 +23,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Demonstrates the five linked-list sorts, their stability and the original array-based Book/Parcel sorts. */
 public class SortingDemo {
 
     public static void main(String[] args) {
@@ -46,7 +45,6 @@ public class SortingDemo {
         return true;
     }
 
-    /** Verifies length, tail and (non-)circular link after a sort. */
     private static <T> boolean structureOk(LinkedList<T> l) {
         if (l.getHead() == null) return l.getTail() == null && l.getLength() == 0;
         Node<T> cur = l.getHead();
