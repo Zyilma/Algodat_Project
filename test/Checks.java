@@ -3,7 +3,6 @@ package test;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Tiny self-check helper used by the demos: prints PASS/FAIL lines and keeps per-module totals. */
 final class Checks {
     private static final Map<String, int[]> MODULES = new LinkedHashMap<>();
     private static int[] current = new int[2];
@@ -26,7 +25,6 @@ final class Checks {
         System.out.println("  [" + (ok ? "PASS" : "FAIL") + "] " + description);
     }
 
-    /** @return {@code true} if running {@code action} throws exactly an instance of {@code type} */
     static boolean throwsEx(Class<? extends Throwable> type, Runnable action) {
         try {
             action.run();
@@ -36,7 +34,6 @@ final class Checks {
         }
     }
 
-    /** Prints the per-module summary table and exits with status 1 if any check failed. */
     static void finish() {
         int passed = 0;
         int total = 0;
