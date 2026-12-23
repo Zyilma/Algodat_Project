@@ -12,7 +12,6 @@ import algodat.graph.MST;
 import java.util.Arrays;
 import java.util.List;
 
-/** Demonstrates Graph (4 kinds), CycleDetection, Kruskal/Prim MST and Dijkstra. */
 public class GraphDemo {
 
     public static void main(String[] args) {
