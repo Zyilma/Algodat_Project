@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.TreeSet;
 
-/** Demonstrates BinaryTree, BinarySearchTree (all three delete cases), HeapTree and the original library heap. */
 public class TreeDemo {
 
     public static void main(String[] args) {
@@ -65,7 +64,7 @@ public class TreeDemo {
             b.insert(v);
             reference.add(v);
         }
-        b.insert(50);   // duplicate is ignored
+        b.insert(50); 
         System.out.println("  inorder   : " + b.inorder());
         System.out.println("  preorder  : " + b.preorder());
         System.out.println("  postorder : " + b.postorder());
@@ -103,7 +102,6 @@ public class TreeDemo {
         return true;
     }
 
-    /** A user-defined type, plus Strings: proves the trees work for any element type. */
     private record Student(String name, int score) { }
 
     private static void generic() {
@@ -135,7 +133,7 @@ public class TreeDemo {
         names.buildHeap(Arrays.asList("delta", "alpha", "charlie", "bravo"));
         check("HeapTree<String> buildHeap(Collection): peek == alpha", names.peek().equals("alpha"));
 
-        BinaryTree<Student> plain = new BinaryTree<>();   // no ordering needed
+        BinaryTree<Student> plain = new BinaryTree<>(); 
         plain.insert(new Student("Ani", 80));
         plain.insert(new Student("Budi", 95));
         check("BinaryTree<Student> needs no Comparable", plain.size() == 2 && plain.height() == 1);
