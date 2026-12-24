@@ -2,15 +2,10 @@ package algodat.stack;
 
 import java.util.EmptyStackException;
 
-/** Evaluates integer postfix expressions produced by {@link InfixToPostfix}. */
 public final class PostfixEvaluator {
     private PostfixEvaluator() {
     }
 
-    /**
-     * @throws IllegalArgumentException for malformed expressions
-     * @throws ArithmeticException      for division/modulo by zero
-     */
     public static int evaluate(String postfix) {
         Stack<Integer> s = new LinkedStack<>();
         try {
