@@ -13,15 +13,13 @@ import algodat.stack.LinkedStack;
 import algodat.stack.Stack;
 import java.util.NoSuchElementException;
 
-/** Demonstrates all queue implementations plus a stack+queue palindrome checker. */
 public class QueueDemo {
 
     public static void main(String[] args) {
         run();
         Checks.finish();
     }
-
-    /** Ignores case and non-alphanumerics; compares stack pops (reverse) against queue dequeues (forward). */
+    
     public static boolean isPalindrome(String text) {
         Stack<Character> stack = new LinkedStack<>();
         Queue<Character> queue = new LinkedQueue<>();
