@@ -1,6 +1,5 @@
 package algodat.oop;
 
-/** Expedition parcel, ordered by postal code. */
 public class Parcel implements Comparable<Parcel> {
     private final String receiver;
     private final String city;
