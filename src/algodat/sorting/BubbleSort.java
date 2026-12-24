@@ -4,7 +4,6 @@ import algodat.linkedlist.LinkedList;
 import algodat.linkedlist.Node;
 import java.util.Comparator;
 
-/** Bubble sort by relinking adjacent nodes. Stable, O(n^2) time, O(1) extra space. */
 public final class BubbleSort {
     private BubbleSort() {
     }
