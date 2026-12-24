@@ -3,36 +3,24 @@ package algodat.tree;
 import java.util.Comparator;
 import java.util.NoSuchElementException;
 
-/**
- * Generic binary search tree of distinct values (a value that compares equal to an existing one is ignored).
- * Left subtree &lt; node &lt; right subtree. Operations are O(h): O(log n) when balanced, O(n) when degenerate.
- *
- * <p>Use {@link #BinarySearchTree()} for {@link Comparable} elements (Integer, String, your own class that
- * implements {@code Comparable}) or {@link #BinarySearchTree(Comparator)} for any other ordering.</p>
- *
- * @param <T> element type
- */
 public class BinarySearchTree<T> extends BinaryTree<T> {
     private final Comparator<? super T> cmp;
     private boolean removed;
 
-    /** Natural ordering; elements must implement {@link Comparable} (otherwise {@code ClassCastException}). */
     @SuppressWarnings("unchecked")
     public BinarySearchTree() {
         this((a, b) -> ((Comparable<Object>) a).compareTo(b));
     }
 
-    /** Custom ordering. */
     public BinarySearchTree(Comparator<? super T> comparator) {
         if (comparator == null) throw new IllegalArgumentException("comparator must not be null");
         this.cmp = comparator;
     }
 
-    /** Inserts {@code value}; a duplicate (compare == 0) is ignored. */
     @Override
     public void insert(T value) {
         if (root == null) {
-            cmp.compare(value, value);   // fail fast on null / non-comparable values
+            cmp.compare(value, value);  
             root = new TreeNode<>(value);
             size++;
             return;
@@ -77,13 +65,7 @@ public class BinarySearchTree<T> extends BinaryTree<T> {
         while (n.getLeft() != null) n = n.getLeft();
         return n;
     }
-
-    /**
-     * Deletes {@code value}: a leaf is unlinked, a node with one child is replaced by that child, and a node with
-     * two children takes the value of its in-order successor (minimum of the right subtree).
-     *
-     * @return {@code true} if the value was present
-     */
+    
     public boolean delete(T value) {
         removed = false;
         root = delete(root, value);
@@ -100,9 +82,9 @@ public class BinarySearchTree<T> extends BinaryTree<T> {
             node.setRight(delete(node.getRight(), value));
         } else {
             removed = true;
-            if (node.getLeft() == null) return node.getRight();   // leaf or only right child
-            if (node.getRight() == null) return node.getLeft();   // only left child
-            TreeNode<T> successor = min(node.getRight());         // two children
+            if (node.getLeft() == null) return node.getRight();  
+            if (node.getRight() == null) return node.getLeft(); 
+            TreeNode<T> successor = min(node.getRight());   
             node.setData(successor.getData());
             removed = false;
             node.setRight(delete(node.getRight(), successor.getData()));
