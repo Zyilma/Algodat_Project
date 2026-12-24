@@ -1,6 +1,5 @@
 package algodat.stack;
 
-/** Checks that {@code () [] {}} are balanced and properly nested. */
 public final class ParenthesisChecker {
     private ParenthesisChecker() {
     }
