@@ -2,7 +2,6 @@ package algodat.stack;
 
 import java.util.EmptyStackException;
 
-/** Fixed-capacity array stack (the repository's original design, now generic). All operations are O(1). */
 public class ArrayStack<T> implements Stack<T> {
     private final Object[] data;
     private int top = -1;
@@ -12,7 +11,6 @@ public class ArrayStack<T> implements Stack<T> {
         data = new Object[capacity];
     }
 
-    /** @throws IllegalStateException when the stack is full */
     @Override
     public void push(T value) {
         if (isFull()) throw new IllegalStateException("Stack penuh!");
