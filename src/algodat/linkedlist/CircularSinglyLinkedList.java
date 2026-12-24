@@ -3,10 +3,6 @@ package algodat.linkedlist;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
-/**
- * Circular singly linked list. Invariant maintained by every constructor and operation:
- * {@code tail.next == head} whenever the list is non-empty.
- */
 public class CircularSinglyLinkedList<T> extends LinkedList<T> {
 
     public CircularSinglyLinkedList() {
