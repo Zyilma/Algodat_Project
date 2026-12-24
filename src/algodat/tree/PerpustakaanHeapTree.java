@@ -35,7 +35,6 @@ public class PerpustakaanHeapTree {
             size = 0;
         }
 
-        // Urutan prioritas: tahun terbit lebih kecil = lebih tinggi. Jika sama, urut judul.
         private int compare(Buku a, Buku b) {
             if (a.tahun != b.tahun) return Integer.compare(a.tahun, b.tahun);
             return a.judul.compareToIgnoreCase(b.judul);
@@ -89,7 +88,6 @@ public class PerpustakaanHeapTree {
 
         // ===================== TRAVERSAL =====================
 
-        // PreOrder: Root -> Kiri -> Kanan
         public void preOrder() {
             System.out.println("=== PreOrder (Root -> Kiri -> Kanan) ===");
             preOrder(0);
@@ -103,7 +101,6 @@ public class PerpustakaanHeapTree {
             preOrder(2 * i + 2);
         }
 
-        // InOrder: Kiri -> Root -> Kanan
         public void inOrder() {
             System.out.println("=== InOrder (Kiri -> Root -> Kanan) ===");
             inOrder(0);
@@ -117,7 +114,6 @@ public class PerpustakaanHeapTree {
             inOrder(2 * i + 2);
         }
 
-        // PostOrder: Kiri -> Kanan -> Root
         public void postOrder() {
             System.out.println("=== PostOrder (Kiri -> Kanan -> Root) ===");
             postOrder(0);
@@ -131,7 +127,6 @@ public class PerpustakaanHeapTree {
             System.out.println(data[i]);
         }
 
-        // Level Order: per level (Breadth First) menggunakan Queue
         public void levelOrder() {
             System.out.println("=== Level Order (per level) ===");
             if (size == 0) {
@@ -171,7 +166,6 @@ public class PerpustakaanHeapTree {
     }
 
     // ===================== Main =====================
-    /** Runs the original library min-heap demo (books ordered by publication year). */
     public static void demo() {
         MinHeap heap = new MinHeap(20);
 
