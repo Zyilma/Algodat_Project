@@ -3,7 +3,7 @@ package algodat.sorting;
 import algodat.oop.Book;
 
 public class BookSorter {
-    // ===== MERGE SORT =====
+    // MERGE SORT 
     public void mergeSort(Book[] books, int left, int right) {
         if (left < right) {
             int middle = (left + right) / 2;
