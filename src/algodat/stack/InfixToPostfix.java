@@ -1,6 +1,5 @@
 package algodat.stack;
 
-/** Shunting-yard conversion of integer infix expressions ({@code + - * / %}, parentheses) to postfix. */
 public final class InfixToPostfix {
     private InfixToPostfix() {
     }
@@ -15,10 +14,6 @@ public final class InfixToPostfix {
         return c == '+' || c == '-' || c == '*' || c == '/' || c == '%';
     }
 
-    /**
-     * @return postfix tokens separated by single spaces, e.g. {@code "3 4 + 2 *"}
-     * @throws IllegalArgumentException on unbalanced parentheses or unsupported characters
-     */
     public static String convert(String infix) {
         Stack<Character> ops = new LinkedStack<>();
         StringBuilder out = new StringBuilder();
