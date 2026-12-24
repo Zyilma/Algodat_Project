@@ -1,6 +1,5 @@
 package algodat.queue;
 
-/** Node of a {@link PriorityQueue}: a value, its priority (lower number = served first) and a next link. */
 public class PriorityNode<T> {
     private final T data;
     private final int priority;
