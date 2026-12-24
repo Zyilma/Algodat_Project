@@ -2,8 +2,6 @@ package algodat.stack;
 
 import algodat.linkedlist.SinglyLinkedList;
 import java.util.EmptyStackException;
-
-/** Unbounded stack composed over a {@link SinglyLinkedList}; the top is the list head, so every operation is O(1). */
 public class LinkedStack<T> implements Stack<T> {
     private final SinglyLinkedList<T> list = new SinglyLinkedList<>();
 
