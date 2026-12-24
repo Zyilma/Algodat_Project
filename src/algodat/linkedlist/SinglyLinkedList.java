@@ -3,7 +3,6 @@ package algodat.linkedlist;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
-/** Null-terminated singly linked list with head and tail pointers. */
 public class SinglyLinkedList<T> extends LinkedList<T> {
 
     public SinglyLinkedList() {
@@ -16,7 +15,6 @@ public class SinglyLinkedList<T> extends LinkedList<T> {
     @Override
     public boolean isCircular() { return false; }
 
-    /** O(1). */
     @Override
     public void addFirst(T value) {
         Node<T> node = new Node<>(value, head);
@@ -25,7 +23,6 @@ public class SinglyLinkedList<T> extends LinkedList<T> {
         length++;
     }
 
-    /** O(1) thanks to the tail pointer. */
     @Override
     public void addLast(T value) {
         append(value);
@@ -96,7 +93,6 @@ public class SinglyLinkedList<T> extends LinkedList<T> {
         return old.getData();
     }
 
-    /** O(n): a singly linked list must walk to the node before the tail. */
     @Override
     public T removeLast() {
         if (head == null) throw new NoSuchElementException("List is empty");
