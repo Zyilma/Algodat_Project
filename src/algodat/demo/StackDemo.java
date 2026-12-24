@@ -12,7 +12,6 @@ import algodat.stack.PostfixEvaluator;
 import algodat.stack.Stack;
 import java.util.EmptyStackException;
 
-/** Demonstrates ArrayStack, LinkedStack, parenthesis checking and infix-to-postfix evaluation. */
 public class StackDemo {
 
     public static void main(String[] args) {
