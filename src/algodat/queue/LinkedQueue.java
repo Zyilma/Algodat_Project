@@ -3,7 +3,6 @@ package algodat.queue;
 import algodat.linkedlist.SinglyLinkedList;
 import java.util.NoSuchElementException;
 
-/** Unbounded queue over a {@link SinglyLinkedList}: enqueue at tail, dequeue at head, both O(1). */
 public class LinkedQueue<T> implements Queue<T> {
     private final SinglyLinkedList<T> list = new SinglyLinkedList<>();
 
