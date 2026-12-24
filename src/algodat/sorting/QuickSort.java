@@ -4,10 +4,6 @@ import algodat.linkedlist.LinkedList;
 import algodat.linkedlist.Node;
 import java.util.Comparator;
 
-/**
- * Quick sort on nodes using a middle-node pivot and three-way partitioning (less / equal / greater),
- * so duplicates never cause endless recursion. Average O(n log n), worst case O(n^2); stable.
- */
 public final class QuickSort {
     private QuickSort() {
     }
