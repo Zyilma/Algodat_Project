@@ -4,11 +4,6 @@ import algodat.linkedlist.LinkedList;
 import algodat.linkedlist.Node;
 import java.util.Comparator;
 
-/**
- * Insertion sort into a growing sorted chain. Stable, O(1) extra space. Each node is inserted by scanning from the
- * head of the sorted chain, so the best case O(n) occurs for input in <em>descending</em> order (every node becomes the
- * new head); ascending input is a worst case O(n^2) on a singly linked list.
- */
 public final class InsertionSort {
     private InsertionSort() {
     }
