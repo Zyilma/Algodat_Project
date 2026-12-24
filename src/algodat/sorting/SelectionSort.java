@@ -4,7 +4,6 @@ import algodat.linkedlist.LinkedList;
 import algodat.linkedlist.Node;
 import java.util.Comparator;
 
-/** Selection sort: repeatedly unlinks the first minimum and appends it. Stable, O(n^2), O(1) space. */
 public final class SelectionSort {
     private SelectionSort() {
     }
