@@ -3,7 +3,6 @@ package algodat.queue;
 import algodat.linkedlist.DoublyLinkedList;
 import java.util.NoSuchElementException;
 
-/** Unbounded queue over a {@link DoublyLinkedList}; every operation is O(1). */
 public class DoublyLinkedQueue<T> implements Queue<T> {
     private final DoublyLinkedList<T> list = new DoublyLinkedList<>();
 
