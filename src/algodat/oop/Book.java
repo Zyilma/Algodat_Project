@@ -1,6 +1,5 @@
 package algodat.oop;
 
-/** Library book, ordered by call number (Dewey-style string). */
 public class Book implements Comparable<Book> {
     private final String title;
     private final String callNumber;
