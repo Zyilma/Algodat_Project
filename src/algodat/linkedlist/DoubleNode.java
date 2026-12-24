@@ -1,6 +1,5 @@
 package algodat.linkedlist;
 
-/** Doubly-linked node holding a value plus {@code next} and {@code prev} pointers. */
 public class DoubleNode<T> {
     private T data;
     private DoubleNode<T> next;
