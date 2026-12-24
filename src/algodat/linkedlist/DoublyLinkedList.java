@@ -4,12 +4,6 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
-/**
- * Doubly linked list built from {@link DoubleNode}s.
- *
- * <p>Head/tail insertion and removal are O(1). Indexed access walks from whichever end is
- * closer, so {@code get}, {@code set}, {@code insert} and {@code remove} cost O(n/2).</p>
- */
 public class DoublyLinkedList<T> implements Iterable<T> {
     protected DoubleNode<T> head;
     protected DoubleNode<T> tail;
@@ -30,7 +24,6 @@ public class DoublyLinkedList<T> implements Iterable<T> {
     public boolean isEmpty() { return length == 0; }
     public boolean isCircular() { return false; }
 
-    /** O(1). */
     public void addFirst(T value) {
         DoubleNode<T> node = new DoubleNode<>(value);
         if (head == null) {
@@ -43,7 +36,6 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         length++;
     }
 
-    /** O(1). */
     public void addLast(T value) {
         append(value);
     }
@@ -60,7 +52,6 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         length++;
     }
 
-    /** Inserts at {@code index} (0..length). O(n/2) for interior positions. */
     public void insert(int index, T value) {
         if (index < 0 || index > length) {
             throw new IndexOutOfBoundsException("Index " + index + ", length " + length);
@@ -77,7 +68,6 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         length++;
     }
 
-    /** Walks from the nearer end. Caller guarantees 0 &lt;= index &lt; length. */
     protected DoubleNode<T> nodeAt(int index) {
         DoubleNode<T> cur;
         if (index < length / 2) {
@@ -120,7 +110,6 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         return node.getData();
     }
 
-    /** O(1). */
     public T removeFirst() {
         if (head == null) throw new NoSuchElementException("List is empty");
         T value = head.getData();
@@ -134,7 +123,6 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         return value;
     }
 
-    /** O(1) thanks to the {@code prev} pointer. */
     public T removeLast() {
         if (head == null) throw new NoSuchElementException("List is empty");
         T value = tail.getData();
@@ -165,12 +153,10 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         length = 0;
     }
 
-    /** Prints head to tail following {@code next}. */
     public void printList() {
         System.out.println(render(false));
     }
 
-    /** Prints tail to head following {@code prev}. */
     public void printReverse() {
         System.out.println(render(true));
     }
@@ -212,13 +198,11 @@ public class DoublyLinkedList<T> implements Iterable<T> {
         };
     }
 
-    /** Forward contents, e.g. {@code [A, B, C]}. */
     @Override
     public String toString() {
         return collect(false);
     }
 
-    /** Contents walked via {@code prev} pointers, e.g. {@code [C, B, A]}; used to verify links. */
     public String toReverseString() {
         return collect(true);
     }
