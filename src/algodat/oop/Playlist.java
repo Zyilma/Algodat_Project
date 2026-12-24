@@ -3,18 +3,12 @@ package algodat.oop;
 import algodat.linkedlist.Node;
 import algodat.linkedlist.SinglyLinkedList;
 
-/**
- * Abstract playlist built on {@link SinglyLinkedList}: demonstrates inheritance, abstraction and
- * polymorphism. Subclasses decide how {@link #putarSpesifik(String)} reports the "next" item.
- */
 public abstract class Playlist extends SinglyLinkedList<MediaItem> {
 
-    /** Appends an item at the end of the list (O(1)). */
     public void tambah(String judul, String detail) {
         addLast(new MediaItem(judul, detail));
     }
 
-    /** Prints every item with a running number. */
     public void tampilkanDaftar() {
         if (isEmpty()) {
             System.out.println("Playlist masih kosong.");
@@ -27,15 +21,8 @@ public abstract class Playlist extends SinglyLinkedList<MediaItem> {
         }
     }
 
-    /** Subclasses implement this, usually by delegating to {@link #putar(String, String, String)}. */
     public abstract void putarSpesifik(String judulCari);
 
-    /**
-     * Case-insensitive search for {@code judulCari}; prints it and the item that follows it.
-     *
-     * @param jenis  noun used in the "not found" message ("Lagu", "Film")
-     * @param label  caption of the next-item line ("LAGU BERIKUTNYA", "FILM BERIKUTNYA")
-     */
     protected void putar(String judulCari, String jenis, String label) {
         if (isEmpty()) {
             System.out.println("Playlist kosong!");
