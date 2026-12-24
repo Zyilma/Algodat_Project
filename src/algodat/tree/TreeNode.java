@@ -1,6 +1,5 @@
 package algodat.tree;
 
-/** Node of a binary tree holding a value of any type {@code T}. */
 public class TreeNode<T> {
     private T data;
     private TreeNode<T> left;
