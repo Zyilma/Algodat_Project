@@ -1,6 +1,5 @@
 package algodat.oop;
 
-/** One entry of a {@link Playlist}: a title plus a detail (artist, genre, ...). */
 public class MediaItem implements Comparable<MediaItem> {
     private final String judul;
     private final String detail;
