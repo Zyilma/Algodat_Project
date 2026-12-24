@@ -16,7 +16,6 @@ import algodat.oop.Playlist;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-/** Demonstrates the four linked lists plus the original Lagu/Film playlist example. Run with {@code --interactive} for the original menu. */
 public class LinkedListDemo {
 
     public static void main(String[] args) {
@@ -38,8 +37,6 @@ public class LinkedListDemo {
         circularDoubly();
     }
 
-    // ---------- original Lagu / Film example (polymorphism over a linked list) ----------
-
     private static void playlists() {
         section("OOP: Lagu & Film playlists (originally LinkedList/Main.java)");
         Playlist lagu = new Lagu();
@@ -48,9 +45,9 @@ public class LinkedListDemo {
         lagu.tambah("Bernaung", "Feby Putri");
         System.out.println("=== DAFTAR PLAYLIST LAGU ===");
         lagu.tampilkanDaftar();
-        lagu.putarSpesifik("levitating");      // case-insensitive, has a next song
-        lagu.putarSpesifik("Bernaung");        // last item
-        lagu.putarSpesifik("Tidak Ada");       // not found
+        lagu.putarSpesifik("levitating");
+        lagu.putarSpesifik("Bernaung"); 
+        lagu.putarSpesifik("Tidak Ada");   
 
         Playlist film = new Film();
         film.tambah("The Chronicles of Narnia: Prince Caspian", "High / Epic Fantasy");
@@ -70,8 +67,6 @@ public class LinkedListDemo {
         check("Playlist is a non-circular SinglyLinkedList (tail.next == null)",
                 lagu.getTail().getNext() == null && !lagu.isCircular());
     }
-
-    // ---------- SinglyLinkedList ----------
 
     private static void singly() {
         section("SinglyLinkedList");
@@ -100,8 +95,6 @@ public class LinkedListDemo {
         l.addLast(7);
         check("single element: head == tail", l.getHead() == l.getTail() && l.removeLast() == 7 && l.getHead() == null);
     }
-
-    // ---------- CircularSinglyLinkedList ----------
 
     private static boolean circularOk(CircularSinglyLinkedList<Integer> l) {
         if (l.isEmpty()) return l.getHead() == null && l.getTail() == null;
@@ -137,8 +130,6 @@ public class LinkedListDemo {
         check("removeLast on empty throws NoSuchElementException",
                 throwsEx(NoSuchElementException.class, () -> new CircularSinglyLinkedList<Integer>().removeLast()));
     }
-
-    // ---------- DoublyLinkedList ----------
 
     private static String reversed(String forward) {
         String[] parts = forward.substring(1, forward.length() - 1).split(", ");
@@ -178,8 +169,6 @@ public class LinkedListDemo {
         check("removeLast on empty throws NoSuchElementException",
                 throwsEx(NoSuchElementException.class, l::removeLast));
     }
-
-    // ---------- CircularDoublyLinkedList ----------
 
     private static boolean cdllOk(CircularDoublyLinkedList<Integer> l) {
         if (l.isEmpty()) return l.getHead() == null && l.getTail() == null;
@@ -222,8 +211,6 @@ public class LinkedListDemo {
         check("copy constructor keeps both links",
                 cdllOk(new CircularDoublyLinkedList<>(java.util.List.of(1, 2, 3, 4))));
     }
-
-    // ---------- original interactive menu ----------
 
     private static void interactive() {
         try (Scanner input = new Scanner(System.in)) {
