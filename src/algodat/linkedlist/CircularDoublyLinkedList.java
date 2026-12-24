@@ -2,13 +2,6 @@ package algodat.linkedlist;
 
 import java.util.NoSuchElementException;
 
-/**
- * Circular doubly linked list. Invariants maintained by every constructor and operation
- * (when non-empty): {@code tail.next == head} and {@code head.prev == tail}.
- *
- * <p>Interior {@code insert}/{@code remove}/{@code get}/{@code set} are inherited: they only touch
- * non-end nodes (or delegate to the overridden head/tail operations).</p>
- */
 public class CircularDoublyLinkedList<T> extends DoublyLinkedList<T> {
 
     public CircularDoublyLinkedList() {
@@ -87,7 +80,6 @@ public class CircularDoublyLinkedList<T> extends DoublyLinkedList<T> {
         return value;
     }
 
-    /** Re-establishes {@code tail.next == head} and {@code head.prev == tail}. */
     private void link() {
         tail.setNext(head);
         head.setPrev(tail);
