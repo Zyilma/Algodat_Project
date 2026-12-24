@@ -2,7 +2,6 @@ package algodat.queue;
 
 import java.util.NoSuchElementException;
 
-/** Fixed-capacity circular array queue (the repository's original design, now generic). All operations O(1). */
 public class CircularArrayQueue<T> implements Queue<T> {
     private final Object[] data;
     private int front = 0;
@@ -14,7 +13,6 @@ public class CircularArrayQueue<T> implements Queue<T> {
         data = new Object[capacity];
     }
 
-    /** @throws IllegalStateException when the queue is full */
     @Override
     public void enqueue(T value) {
         if (isFull()) throw new IllegalStateException("Queue full! Can't enqueue " + value);
@@ -51,7 +49,6 @@ public class CircularArrayQueue<T> implements Queue<T> {
 
     public int capacity() { return data.length; }
 
-    /** Prints {@code Queue (front -> back): a b c (count/capacity)}. */
     public void print() {
         System.out.print("Queue (front -> back): ");
         if (isEmpty()) {
