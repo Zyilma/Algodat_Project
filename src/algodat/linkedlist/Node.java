@@ -1,6 +1,5 @@
 package algodat.linkedlist;
 
-/** Singly-linked node holding a value and a pointer to the next node. */
 public class Node<T> {
     private T data;
     private Node<T> next;
