@@ -4,7 +4,6 @@ import algodat.linkedlist.LinkedList;
 import algodat.linkedlist.Node;
 import java.util.Comparator;
 
-/** Top-down merge sort on nodes (slow/fast split). Stable, O(n log n) time, O(log n) stack, no node copying. */
 public final class MergeSort {
     private MergeSort() {
     }
