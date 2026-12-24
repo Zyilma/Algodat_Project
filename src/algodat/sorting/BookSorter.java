@@ -2,7 +2,6 @@ package algodat.sorting;
 
 import algodat.oop.Book;
 
-/** Original array-based merge sort over {@link Book}s (by call number), with a per-merge trace. */
 public class BookSorter {
     // ===== MERGE SORT =====
     public void mergeSort(Book[] books, int left, int right) {
