@@ -5,10 +5,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.PriorityQueue;
 
-/**
- * Minimum spanning trees of undirected graphs (a minimum spanning <em>forest</em> if the graph is
- * disconnected). Both algorithms return edges whose total weight is minimal.
- */
 public final class MST {
     private MST() {
     }
@@ -17,7 +13,6 @@ public final class MST {
         if (g.isDirected()) throw new IllegalArgumentException("MST requires an undirected graph");
     }
 
-    /** Kruskal: sort edges, add each one that joins two components. O(E log E). */
     public static List<Edge> kruskal(Graph g) {
         requireUndirected(g);
         List<Edge> sorted = new ArrayList<>(g.getEdges());
@@ -30,7 +25,6 @@ public final class MST {
         return result;
     }
 
-    /** Prim with a binary min-heap of frontier edges. O(E log V). */
     public static List<Edge> prim(Graph g) {
         requireUndirected(g);
         int n = g.getVertexCount();
@@ -43,7 +37,7 @@ public final class MST {
             frontier.addAll(g.getNeighbors(start));
             while (!frontier.isEmpty()) {
                 Edge e = frontier.poll();
-                if (inTree[e.getTo()]) continue;                   // would close a cycle
+                if (inTree[e.getTo()]) continue;             
                 inTree[e.getTo()] = true;
                 result.add(e);
                 frontier.addAll(g.getNeighbors(e.getTo()));
@@ -66,7 +60,6 @@ public final class MST {
         System.out.println("  total weight = " + totalWeight(mst));
     }
 
-    /** Disjoint-set forest with path compression and union by rank. */
     private static final class DisjointSet {
         private final int[] parent;
         private final int[] rank;
@@ -82,7 +75,6 @@ public final class MST {
             return parent[x];
         }
 
-        /** @return {@code true} if the two elements were in different sets */
         boolean union(int a, int b) {
             int ra = find(a);
             int rb = find(b);
