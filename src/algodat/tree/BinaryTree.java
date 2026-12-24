@@ -4,12 +4,6 @@ import algodat.queue.LinkedQueue;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Plain generic binary tree filled in level order (always the first free slot, so it stays complete),
- * with the four classic traversals. Traversals return the visited values as a list.
- *
- * @param <T> element type (no ordering is required)
- */
 public class BinaryTree<T> {
     protected TreeNode<T> root;
     protected int size;
@@ -18,7 +12,6 @@ public class BinaryTree<T> {
     public int size() { return size; }
     public boolean isEmpty() { return size == 0; }
 
-    /** Level-order insert: O(n) because it scans for the first node with a free child slot. */
     public void insert(T value) {
         TreeNode<T> node = new TreeNode<>(value);
         size++;
@@ -37,7 +30,6 @@ public class BinaryTree<T> {
         }
     }
 
-    /** Height in edges; -1 for an empty tree. */
     public int height() {
         return height(root);
     }
@@ -46,7 +38,6 @@ public class BinaryTree<T> {
         return n == null ? -1 : 1 + Math.max(height(n.getLeft()), height(n.getRight()));
     }
 
-    /** Root, left, right. */
     public List<T> preorder() {
         List<T> out = new ArrayList<>();
         pre(root, out);
@@ -60,7 +51,6 @@ public class BinaryTree<T> {
         pre(n.getRight(), out);
     }
 
-    /** Left, root, right. */
     public List<T> inorder() {
         List<T> out = new ArrayList<>();
         in(root, out);
@@ -74,7 +64,6 @@ public class BinaryTree<T> {
         in(n.getRight(), out);
     }
 
-    /** Left, right, root. */
     public List<T> postorder() {
         List<T> out = new ArrayList<>();
         post(root, out);
@@ -88,7 +77,6 @@ public class BinaryTree<T> {
         out.add(n.getData());
     }
 
-    /** Breadth first, level by level, using a {@link LinkedQueue}. */
     public List<T> levelOrder() {
         List<T> out = new ArrayList<>();
         if (root == null) return out;
