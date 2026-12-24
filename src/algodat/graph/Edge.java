@@ -1,6 +1,5 @@
 package algodat.graph;
 
-/** Weighted edge {@code from -> to}; natural order is by weight, then {@code from}, then {@code to}. */
 public class Edge implements Comparable<Edge> {
     private final int from;
     private final int to;
