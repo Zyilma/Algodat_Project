@@ -2,9 +2,8 @@ package algodat.sorting;
 
 import algodat.oop.Parcel;
 
-/** Original array-based quick sort over {@link Parcel}s (by postal code), with a per-pivot trace. */
 public class ParcelSorter {
-    // ===== QUICK SORT =====
+    // quick sort
     public void quickSort(Parcel[] parcels, int low, int high) {
         if (low < high) {
             int p = partition(parcels, low, high);
