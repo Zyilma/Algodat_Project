@@ -2,15 +2,10 @@ package algodat.queue;
 
 import java.util.NoSuchElementException;
 
-/**
- * Priority queue kept as a linked list sorted by priority (lower number = higher priority).
- * Equal priorities are served first-in first-out. {@code enqueue} is O(n), {@code dequeue}/{@code peek} O(1).
- */
 public class PriorityQueue<T> implements Queue<T> {
     private PriorityNode<T> head;
     private int size;
 
-    /** Enqueues with the default priority 0. */
     @Override
     public void enqueue(T value) {
         enqueue(value, 0);
