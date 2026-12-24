@@ -6,12 +6,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.PriorityQueue;
 
-/** Single-source shortest paths with a binary heap; O((V + E) log V). Works on all four graph kinds. */
 public final class Dijkstra {
     private Dijkstra() {
     }
 
-    /** Distances and predecessors from one source. */
     public static final class Result {
         private final int source;
         private final long[] dist;
@@ -27,10 +25,8 @@ public final class Dijkstra {
 
         public boolean isReachable(int v) { return dist[v] != Long.MAX_VALUE; }
 
-        /** @return shortest distance, or {@link Long#MAX_VALUE} if unreachable */
         public long getDistance(int v) { return dist[v]; }
 
-        /** @return vertices from the source to {@code v}, or an empty list if unreachable */
         public List<Integer> getPath(int v) {
             List<Integer> path = new ArrayList<>();
             if (!isReachable(v)) return path;
@@ -51,9 +47,6 @@ public final class Dijkstra {
         }
     }
 
-    /**
-     * @throws IllegalArgumentException if the graph has a negative edge weight or {@code source} is invalid
-     */
     public static Result shortestPaths(Graph g, int source) {
         int n = g.getVertexCount();
         if (source < 0 || source >= n) throw new IllegalArgumentException("Invalid source " + source);
@@ -74,7 +67,7 @@ public final class Dijkstra {
             long[] top = pq.poll();
             long d = top[0];
             int u = (int) top[1];
-            if (d > dist[u]) continue;                             // stale entry: a shorter path was found already
+            if (d > dist[u]) continue;
             for (Edge e : g.getNeighbors(u)) {
                 long nd = d + e.getWeight();
                 if (nd < dist[e.getTo()]) {
