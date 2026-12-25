@@ -1,4 +1,4 @@
-# Algodat_Project
+# Algodat_Project_Library
 
 Library struktur data dan algoritma berbasis Java tanpa dependensi
 eksternal, dibuat untuk mata kuliah Algoritma dan Struktur Data.
