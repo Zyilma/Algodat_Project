@@ -12,7 +12,6 @@ Membutuhkan Java 17 atau lebih baru.
 <td><a href="docs/QUEUE.md">Queue</a></td>
 <td><a href="docs/TREE.md">Tree</a></td>
 <td><a href="docs/GRAPH.md">Graph</a></td>
-<td><a href="docs/TECHNICAL_REPORT.md">Report</a></td>
 </tr>
 </table>
 
