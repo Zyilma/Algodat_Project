@@ -41,7 +41,7 @@
 
 ```mermaid
 flowchart TD
-    demo["test"] --> linkedlist["algodat.linkedlist"]
+    demo["algodat.demo"] --> linkedlist["algodat.linkedlist"]
     demo --> oop["algodat.oop"]
     demo --> sorting["algodat.sorting"]
     demo --> stack["algodat.stack"]
@@ -95,9 +95,9 @@ flowchart TD
 
 ## 3. Testing and Evaluation
 
-There is no external test framework. Each demo carries self-checks (`PASS`/`FAIL` lines) that assert exact outputs, edge cases and structural invariants, and `Main` finishes with a summary and exits with status 1 if any check fails.
+There is no external test framework. Each demo carries self-checks (`PASS`/`FAIL` lines) that assert exact outputs, edge cases and structural invariants, and `AllDemos` finishes with a summary and exits with status 1 if any check fails.
 
-### Self-check results (`java -cp out test.Main`)
+### Self-check results (`java -cp out algodat.demo.AllDemos`)
 
 | Module | Checks passed | What is verified |
 |---|---|---|
@@ -113,9 +113,9 @@ There is no external test framework. Each demo carries self-checks (`PASS`/`FAIL
 
 | Check | Result |
 |---|---|
-| `javac --release 17 -Xlint:all -d out` over every `src/**/*.java` and `test/*.java` | 0 errors, 0 warnings |
-| `java -cp out test.Main` | exit status 0, 158 / 158 checks |
-| `jar cf out/algodat.jar -C out algodat -C out test` then `java -cp out/algodat.jar test.Main` | runs from the JAR, same 158 / 158; no nested `.jar` inside it |
+| `javac --release 17 -Xlint:all -d out` over every `src/**/*.java` | 0 errors, 0 warnings |
+| `java -cp out algodat.demo.AllDemos` | exit status 0, 158 / 158 checks |
+| `jar cf out/algodat.jar -C out algodat` then `java -cp out/algodat.jar algodat.demo.AllDemos` | runs from the JAR, same 158 / 158; no nested `.jar` inside it |
 | Relative Markdown links in `README.md` and `docs/*.md` | 0 broken |
 | `.class` files outside `out/` | 0 |
 
@@ -129,18 +129,17 @@ There is no external test framework. Each demo carries self-checks (`PASS`/`FAIL
 
 ```bash
 mkdir -p out
-javac --release 17 -d out $(find src test -name "*.java")
+javac --release 17 -d out $(find src -name "*.java")
 rm -f out/algodat.jar
-jar cf out/algodat.jar -C out algodat -C out test
-java -cp out/algodat.jar test.Main
+jar cf out/algodat.jar -C out algodat
+java -cp out/algodat.jar algodat.demo.AllDemos
 ```
 
-On Windows PowerShell, collect the sources with `$sources = Get-ChildItem -Recurse src,test -Filter *.java | ForEach-Object { $_.FullName }` and pass `$sources` to `javac`.
+On Windows PowerShell, collect the sources with `$sources = Get-ChildItem -Recurse src -Filter *.java | ForEach-Object { $_.FullName }` and pass `$sources` to `javac`.
 
-- `-C out algodat -C out test` packs only the compiled `algodat` package directory. Packing `-C out .` works on a first run, but a second run would put the previous `out/algodat.jar` inside the new one, so delete the old JAR first or use the form above.
+- `-C out algodat` packs only the compiled `algodat` package directory. Packing `-C out .` works on a first run, but a second run would put the previous `out/algodat.jar` inside the new one, so delete the old JAR first or use the form above.
 - `--release 17` makes the class files runnable on any Java 17 or newer runtime even when compiled with a newer JDK.
 - To use the library in another project, put `out/algodat.jar` on the class path: `javac -cp out/algodat.jar Main.java` and `java -cp out/algodat.jar:. Main` (`;` instead of `:` on Windows).
-- The `.gitignore` excludes `*.class`, `out/`, `build/` and `*.jar`, so build artifacts never enter version control.
 
 ## 5. Migration Notes From the Original Repository
 
@@ -163,7 +162,7 @@ The original repository had no `package` declarations, one folder per topic and 
 | `Sorting/SortingDemo.java` | `SortingDemo` | Extended with the five list sorts |
 | Empty `README.md` files in four folders | `README.md`, `docs/*.md` | Replaced by the documentation set |
 
-**Added:** the `LinkedList` ADT, `DoubleNode`, the circular and doubly linked lists, `BubbleSort`, `SelectionSort`, `InsertionSort`, `QuickSort`/`MergeSort` for lists, `LinkedStack`, `DoublyLinkedQueue`, `PriorityQueue`/`PriorityNode`, `TreeNode`, `BinaryTree`, `BinarySearchTree`, `HeapTree`, the whole `algodat.graph` package, the demo set with `Main`, and `.gitignore`.
+**Added:** the `LinkedList` ADT, `DoubleNode`, the circular and doubly linked lists, `BubbleSort`, `SelectionSort`, `InsertionSort`, `QuickSort`/`MergeSort` for lists, `LinkedStack`, `DoublyLinkedQueue`, `PriorityQueue`/`PriorityNode`, `TreeNode`, `BinaryTree`, `BinarySearchTree`, `HeapTree`, the whole `algodat.graph` package, and the demo set with `AllDemos`.
 
 ---
 
