@@ -47,14 +47,14 @@ flowchart TD
     demo --> stack["algodat.stack"]
     demo --> queue["algodat.queue"]
     demo --> tree["algodat.tree"]
-    demo --> graph["algodat.graph"]
+    demo --> graphPkg["algodat.graph"]
     oop --> linkedlist
     sorting --> linkedlist
     sorting --> oop
     stack --> linkedlist
     queue --> linkedlist
     tree --> queue
-    graph --> jdk["java.util (JDK)"]
+    graphPkg --> jdk["java.util (JDK)"]
     linkedlist --> jdk
 ```
 
